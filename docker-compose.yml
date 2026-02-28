@@ -1,0 +1,10 @@
+services:
+  rentcast-mcp:
+    build: .
+    ports:
+      - "8002:8000"
+    environment:
+      - RENTCAST_API_KEY=${RENTCAST_API_KEY}
+      - MCP_TRANSPORT=streamable-http
+      - MCP_HOST=0.0.0.0
+    restart: unless-stopped
